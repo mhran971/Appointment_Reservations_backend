@@ -25,8 +25,10 @@ model Visit {
   doctor      User          @relation("DoctorVisits", fields: [doctorId], references: [id])
   doctorId    Int
   treatments  Treatment[]
+  doctorNotes String?
   totalAmount Float         @default(0)
-  status      String        @default("pending")
+  status      String        @default("pending") // pending | in_progress | completed
+  visitDate   DateTime?     // حجز موعد الزيارة
   createdAt   DateTime      @default(now())
 }
 
@@ -34,6 +36,7 @@ model Treatment {
   id       Int     @id @default(autoincrement())
   name     String
   price    Float
+  quantity Int      @default(1)
   visit    Visit   @relation(fields: [visitId], references: [id])
   visitId  Int
 }
